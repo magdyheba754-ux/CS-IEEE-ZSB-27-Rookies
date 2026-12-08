@@ -1,20 +1,24 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
+	int t; cin >> t;
+	string s = "codeforces";
 
-    int t;
-    cin >> t;
-    while (t--) {
-        int n; cin >> n;
-        int count1 = 0;
+	while (t--) {
+		char character; cin >> character;
+		bool found = false;
+		for (int i = 0; i < s.length(); i++) {
+			if (character == s[i]) {
+				found = true;
+				break;
+			}
+		}
+		if (found) {
+			cout << "YES" << endl;
+		}
+		else { cout << "no" << endl; }
+	}
 
-        for (int l = 0; l <= n; l += 4) {
-            if ((n - l) % 2 == 0) {
-                count1++;
-            }
-        }
-
-        cout << count1 << "\n";
-    }
 }
